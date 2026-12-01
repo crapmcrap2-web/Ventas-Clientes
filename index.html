@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suite Comercial & Comisiones | +BIOS</title>
+    <!-- Logo en la pestaña / URL del navegador -->
+    <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="logo.jpg">
+    <!-- Tipografías corporativas: Inter para interfaz y JetBrains Mono para cifras -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="stilo.css">
+    <!-- Librería SheetJS para procesar y exportar archivos Excel localmente -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+
+    <!-- Barra superior exclusiva para celulares -->
+    <header class="mobile-topbar">
+        <div class="mobile-brand">
+            <img id="mobileLogoImg" class="brand-logo-img mobile-logo" src="logo.jpg" alt="CRAPMC Soluciones">
+            <span id="mobileCompanyTitle">Control +BIOS</span>
+        </div>
+        <button type="button" class="menu-toggle-btn" onclick="toggleSidebarMenu()" aria-label="Abrir o cerrar menú">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Fondo oscuro al abrir menú en celular -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeMobileMenu()"></div>
+
+    <!-- =========================================================
+         BARRA LATERAL DE NAVEGACIÓN
+         ========================================================= -->
+    <aside class="sidebar" id="mainSidebar">
+        <div class="brand-box">
+            <div class="brand-top-row">
+                <!-- Logo encima de PRESUPUESTO DEL MES -->
+                <div class="brand-logo-wrap">
+                    <img id="sidebarLogoImg" class="brand-logo-img" src="logo.jpg" alt="CRAPMC Soluciones">
+                </div>
+                <!-- Botón para esconder/mostrar nombres de las vistas -->
+                <button type="button" class="sidebar-collapse-btn" onclick="toggleSidebarMenu()" title="Esconder / Mostrar nombres de vistas">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="brand-texts">
+                <div class="brand-badge">PRESUPUESTO DEL MES</div>
+                <h1 id="uiCompanyTitle" class="brand-title">Control +BIOS</h1>
+            </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Navegación principal">
+            <button class="nav-item active" data-view="view-importe" onclick="switchView('view-importe')" title="Importe de Ventas">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <path d="M12 18v-6"></path>
+                        <path d="M9 15l3-3 3 3"></path>
+                    </svg>
+                </span>
+                <span class="nav-label">Importe de Ventas</span>
+            </button>
+
+            <button class="nav-item" data-view="view-proyeccion" onclick="switchView('view-proyeccion')" title="Proyección al Día">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg>
+                </span>
+                <span class="nav-label">Proyección al Día</span>
+            </button>
+
+            <button class="nav-item" data-view="view-comision" onclick="switchView('view-comision')" title="Cálculo Comisión">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="8" y1="11" x2="10" y2="11"></line>
+                        <line x1="14" y1="11" x2="16" y2="11"></line>
+                        <line x1="8" y1="15" x2="10" y2="15"></line>
+                        <line x1="14" y1="15" x2="16" y2="15"></line>
+                    </svg>
+                </span>
+                <span class="nav-label">Cálculo Comisión</span>
+            </button>
+
+            <button class="nav-item" data-view="view-analisis" onclick="switchView('view-analisis')" title="Análisis Clientes">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </span>
+                <span class="nav-label">Análisis Clientes</span>
+            </button>
+
+            <button class="nav-item" data-view="view-clientes" onclick="switchView('view-clientes')" title="Clientes">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </span>
+                <span class="nav-label">Clientes</span>
+            </button>
+
+            <button class="nav-item" data-view="view-configuracion" onclick="switchView('view-configuracion')" title="Configuración">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </span>
+                <span class="nav-label">Configuración</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="data-status" style="margin-bottom: 10px;">
+                <span id="cloudSyncDot" class="status-dot empty"></span>
+                <div class="status-info">
+                    <strong id="cloudSyncTitle">Firebase Cloud</strong>
+                    <small id="cloudSyncStatus">Conectando...</small>
+                </div>
+            </div>
+            <div class="data-status">
+                <span id="statusDot" class="status-dot empty"></span>
+                <div class="status-info">
+                    <strong id="statusRowsCount">0 registros activos</strong>
+                    <small id="statusFileName">Sin archivo cargado</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         ÁREA DE TRABAJO PRINCIPAL
+         ========================================================= -->
+    <main class="main-workspace">
+
+        <!-- *******************************************************
+             VISTA 1: IMPORTE DE EXCEL CON FILTRO SEGMENTO +BIOS
+             ******************************************************* -->
+        <section id="view-importe" class="view-section active">
+            <header class="view-header">
+                <div>
+                    <span class="eyebrow">MÓDULO 01 · INGESTA Y DEPURACIÓN</span>
+                    <h2>Importación de Reporte Excel</h2>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-secondary" onclick="loadSampleData()">Cargar Datos de Prueba</button>
+                    <button type="button" class="btn-danger-outline" onclick="clearSalesData()">Limpiar Base</button>
+                </div>
+            </header>
+
+            <!-- Zona de carga -->
+            <div class="upload-zone" id="dropZone">
+                <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" hidden>
+                <div class="upload-content">
+                    <div class="upload-badge">FORMATO .XLSX / .CSV</div>
+                    <h3>Arrastra tu archivo de ventas aquí o selecciónalo desde tu equipo</h3>
+                    <p>El sistema valida los 6 campos requeridos (y detecta automáticamente columna de <strong>Fecha</strong> si existe) excluyendo filas sin dato en <strong>SEGMENTOS +BIOS</strong>.</p>
+                    <div class="expected-columns">
+                        <span>Cliente factura</span>
+                        <span>Razón social cliente factura</span>
+                        <span class="col-required">SEGMENTOS +BIOS *</span>
+                        <span>Desc. C.O.</span>
+                        <span>Peso en PKIL</span>
+                        <span>Valor subtotal local</span>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="document.getElementById('excelFileInput').click()">
+                        Seleccionar Archivo Excel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner de auditoría de carga -->
+            <div id="importFeedback" class="feedback-banner hidden"></div>
+
+            <!-- Indicadores clave de la carga -->
+            <div class="kpi-grid cols-5">
+                <div class="kpi-card">
+                    <span class="kpi-label">Registros Válidos</span>
+                    <strong id="impTotalRows" class="kpi-value mono">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Excluidos (Sin Segmento)</span>
+                    <strong id="impOmittedRows" class="kpi-value mono text-muted">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Clientes Factura</span>
+                    <strong id="impUniqueClients" class="kpi-value mono">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Peso Total (PKIL)</span>
+                    <strong id="impTotalKilos" class="kpi-value mono">0,0 kg</strong>
+                </div>
+                <div class="kpi-card highlight">
+                    <span class="kpi-label">Subtotal Local Total</span>
+                    <strong id="impTotalMoney" class="kpi-value mono">$0</strong>
+                </div>
+            </div>
+
+            <!-- Tabla de vista previa -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Registros Depurados en Memoria</h3>
+                    <input type="text" id="importSearchInput" class="input-compact" placeholder="Filtrar por cliente, segmento o C.O..." oninput="renderImportTable()">
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente factura</th>
+                                <th>Razón social cliente factura</th>
+                                <th>SEGMENTOS +BIOS</th>
+                                <th>Desc. C.O.</th>
+                                <th class="text-right">Peso en PKIL</th>
+                                <th class="text-right">Valor subtotal local</th>
+                            </tr>
+                        </thead>
+                        <tbody id="importTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-cell">No hay registros cargados. Importa un Excel para comenzar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- *******************************************************
+             VISTA 2: PROYECCIÓN DE VENTAS AL DÍA POR SEGMENTO
+             ******************************************************* -->
+        <section id="view-proyeccion" class="view-section">
+            <header class="view-header">
+                <div>
+                    <span class="eyebrow">MÓDULO 02 · CONTROL DE RITMO POR SEGMENTO</span>
+                    <h2>Proyección de Ventas al Día</h2>
+                </div>
+                <div class="header-actions">
+                    <span id="projDaysSummaryBadge" class="badge">Avance: 14 de 24 días hábiles</span>
+                </div>
+            </header>
+
+            <!-- Control global de días hábiles del mes -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>1. Calendario de Días Hábiles del Periodo</h3>
+                    <span id="projMonthInfoBadge" class="badge badge-ok">Noviembre 2026 · 24 días hábiles</span>
+                </div>
+                <div class="form-grid cols-4">
+                    <div class="field">
+                        <label for="projMonthSelector">Mes del Periodo</label>
+                        <input type="month" id="projMonthSelector" class="mono" onchange="handleMonthChange()">
+                    </div>
+                    <div class="field">
+                        <label for="projDiasTotales">Días Hábiles Totales del Mes</label>
+                        <input type="number" id="projDiasTotales" value="24" min="1" max="31" class="mono" oninput="handleDaysChange()">
+                    </div>
+                    <div class="field">
+                        <label for="projDiasTranscurridos">Días Hábiles Transcurridos (Hoy)</label>
+                        <input type="number" id="projDiasTranscurridos" value="14" min="1" max="31" class="mono" oninput="handleDaysChange()">
+                    </div>
+                    <div class="field">
+                        <label for="projDiasFaltantes">Días Hábiles que Faltan</label>
+                        <input type="number" id="projDiasFaltantes" value="10" min="0" max="31" class="mono input-readonly" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor dinámico de tarjetas por segmento (Pollo, Carnes Frías, etc.) -->
+            <div id="segmentProjectionsContainer" class="segment-proj-list"></div>
+        </section>
+
+        <!-- *******************************************************
+             VISTA 3: CÁLCULO DE COMISIÓN
+             ******************************************************* -->
+        <section id="view-comision" class="view-section">
+            <header class="view-header">
+                <div>
+                    <span class="eyebrow">MÓDULO 03 · ESQUEMA COMERCIAL 2026</span>
+                    <h2>Calculadora de Comisión por Categorías</h2>
+                </div>
+                <div class="commission-pill">
+                    <span>COMISIÓN NETA ESTIMADA</span>
+                    <strong id="headerTotalAmount" class="mono">$0</strong>
+                </div>
+            </header>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>1. Parámetros del Colaborador y Ponderación</h3>
+                    <span id="weightWarning" class="badge badge-warn hidden">La suma debe ser 100%</span>
+                </div>
+                <div class="form-grid cols-4">
+                    <div class="field">
+                        <label>Nombre del Colaborador</label>
+                        <input type="text" id="employeeName" placeholder="Ej. Carlos Pérez">
+                    </div>
+                    <div class="field">
+                        <label>Base Salarial Variable ($ COP)</label>
+                        <input type="number" id="baseSalary" value="1164120" class="mono" oninput="calculateAll()">
+                    </div>
+                    <div class="field">
+                        <label>Número de Categorías</label>
+                        <select id="categoryCount" onchange="setupCategories()">
+                            <option value="1">1 Categoría (100% peso)</option>
+                            <option value="2">2 Categorías (50% c/u)</option>
+                            <option value="3" selected>3 Categorías (33.3% c/u)</option>
+                            <option value="4">4 Categorías (25% c/u)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Ponderación: Dinero / Kilos / Precio (%)</label>
+                        <div class="triple-input">
+                            <input type="number" id="weightDinero" value="40" class="mono" oninput="calculateAll()" title="Dinero %">
+                            <input type="number" id="weightKilos" value="40" class="mono" oninput="calculateAll()" title="Kilos %">
+                            <input type="number" id="weightPrecio" value="20" class="mono" oninput="calculateAll()" title="Precio %">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="categoriesContainer" class="categories-grid"></div>
+
+            <div class="settlement-box">
+                <div class="settlement-grid">
+                    <div>
+                        <span class="settlement-label">Cumplimiento Global Ponderado</span>
+                        <strong id="globalFulfillment" class="settlement-stat mono">0.00%</strong>
+                    </div>
+                    <div>
+                        <span class="settlement-label">Factor de Pago Aplicado (Tabla 2)</span>
+                        <strong id="globalPayout" class="settlement-stat mono settlement-accent">0.00%</strong>
+                    </div>
+                    <div>
+                        <span class="settlement-label">Comisión Total a Pagar</span>
+                        <strong id="finalCommission" class="settlement-total mono">$0</strong>
+                    </div>
+                </div>
+                <div class="settlement-rules">
+                    <span>Piso mínimo: Menor a 80% = 0% pago</span>
+                    <span>·</span>
+                    <span>Tope máximo estricto: 130%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- *******************************************************
+             VISTA 4: ANÁLISIS DE VENTAS POR CLIENTE
+             ******************************************************* -->
+        <section id="view-analisis" class="view-section">
+            <header class="view-header">
+                <div>
+                    <span class="eyebrow">MÓDULO 04 · REPORTES Y SEGMENTACIÓN</span>
+                    <h2>Análisis de Ventas por Cliente</h2>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-primary" onclick="exportAnalysisCSV()">Exportar Reporte CSV</button>
+                </div>
+            </header>
+
+            <div class="panel">
+                <div class="form-grid cols-3">
+                    <div class="field">
+                        <label>Segmento (+BIOS)</label>
+                        <select id="filterSegmento" onchange="renderAnalysisView()">
+                            <option value="ALL">Todos los segmentos</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Centro de Operación (Desc. C.O.)</label>
+                        <select id="filterCO" onchange="renderAnalysisView()">
+                            <option value="ALL">Todos los C.O.</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Criterio de Ordenamiento</label>
+                        <select id="sortAnalysisBy" onchange="renderAnalysisView()">
+                            <option value="subtotal">Mayor Subtotal Local ($ COP)</option>
+                            <option value="kilos">Mayor Volumen (PKIL)</option>
+                            <option value="precioPromedio">Mayor Precio Promedio ($/kg)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Distribución por SEGMENTOS +BIOS</h3>
+                </div>
+                <div id="segmentBarsContainer" class="segment-bars">
+                    <p class="muted-text">Importa un reporte Excel en el Módulo 01 para visualizar la participación por segmento.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Ranking Consolidado por Cliente Factura</h3>
+                    <span id="analysisClientCount" class="badge">0 clientes</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente factura</th>
+                                <th>Razón social</th>
+                                <th>SEGMENTOS +BIOS</th>
+                                <th>Desc. C.O.</th>
+                                <th class="text-right">Peso PKIL</th>
+                                <th class="text-right">Precio Prom.</th>
+                                <th class="text-right">Subtotal Local</th>
+                                <th class="text-right">% Part.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analysisTableBody">
+                            <tr>
+                                <td colspan="9" class="empty-cell">Sin registros para analizar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- *******************************************************
+             VISTA 5: BASE DE DATOS Y DIRECTORIO DE CLIENTES
+             ******************************************************* -->
+        <section id="view-clientes" class="view-section">
+            <header class="view-header">
+                <div>
+                    <span class="eyebrow">MÓDULO 05 · BASE MAESTRA DE CLIENTES</span>
+                    <h2>Clientes</h2>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-secondary" onclick="loadSampleClients()">Cargar Ejemplo</button>
+                    <button type="button" class="btn-primary" onclick="toggleClientForm(true)">+ Ingresar Cliente Nuevo</button>
+                    <button type="button" class="btn-danger-outline" onclick="clearClientsMaster()">Limpiar Clientes</button>
+                </div>
+            </header>
+
+            <!-- Zona de importación de Excel de Clientes -->
+            <div class="upload-zone" id="clientsDropZone" style="padding: 24px;">
+                <input type="file" id="clientsExcelInput" accept=".xlsx, .xls, .csv" hidden>
+                <div class="upload-content">
+                    <div class="upload-badge">IMPORTAR MAESTRO DE CLIENTES (.XLSX / .CSV)</div>
+                    <h3>Sube tu archivo Excel de clientes</h3>
+                    <p>Columnas reconocidas por el sistema (si incluyes <strong>ULTIMA COMPRA</strong> en formato AAAA-MM-DD, calcula automáticamente hace cuánto no compra):</p>
+                    <div class="expected-columns">
+                        <span>CEDULA / NIT</span>
+                        <span class="col-required">NOMBRE *</span>
+                        <span>DIRECCION</span>
+                        <span>TELEFONO</span>
+                        <span>NOTAS</span>
+                        <span>TIPO DE CLIENTE</span>
+                        <span>ULTIMA COMPRA</span>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="document.getElementById('clientsExcelInput').click()">
+                        Importar Archivo Excel de Clientes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner de resultado de importación de clientes -->
+            <div id="clientsImportFeedback" class="feedback-banner hidden"></div>
+
+            <!-- Alerta de registros repetidos -->
+            <div id="clientsDuplicateAlert" class="feedback-banner badge-warn hidden"></div>
+
+            <!-- Formulario para ingresar cliente nuevo o editar existente -->
+            <div id="clientEditorPanel" class="panel hidden">
+                <div class="panel-header">
+                    <h3 id="clientEditorTitle">Ingresar Cliente Nuevo</h3>
+                    <button type="button" class="btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick="toggleClientForm(false)">Cerrar</button>
+                </div>
+                <form id="clientForm" onsubmit="saveClientRecord(event)">
+                    <input type="hidden" id="cliEditIndex" value="-1">
+                    <div class="form-grid cols-3" style="margin-bottom: 14px;">
+                        <div class="field">
+                            <label>Cédula / NIT *</label>
+                            <input type="text" id="cliInputCedula" required placeholder="Ej. 900123451 o 71234567" class="mono">
+                        </div>
+                        <div class="field">
+                            <label>Nombre / Razón Social *</label>
+                            <input type="text" id="cliInputNombre" required placeholder="Ej. SUPERMERCADOS LA CANASTA S.A.">
+                        </div>
+                        <div class="field">
+                            <label>Tipo de Cliente *</label>
+                            <input type="text" id="cliInputTipo" list="tiposClienteSuggestions" required placeholder="Ej. POS, CREDITO, EMPLEADO...">
+                            <datalist id="tiposClienteSuggestions">
+                                <option value="POS">
+                                <option value="POS ELECTRONICA">
+                                <option value="CREDITO">
+                                <option value="EMPLEADO">
+                                <option value="REFERIDO EMPLEADO">
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="form-grid cols-4" style="margin-bottom: 16px;">
+                        <div class="field">
+                            <label>Dirección</label>
+                            <input type="text" id="cliInputDireccion" placeholder="Ej. Cra 43A # 12-34, Medellín">
+                        </div>
+                        <div class="field">
+                            <label>Teléfono</label>
+                            <input type="text" id="cliInputTelefono" placeholder="Ej. 300 123 4567">
+                        </div>
+                        <div class="field">
+                            <label>Última Compra (Opcional)</label>
+                            <input type="date" id="cliInputUltimaCompra" class="mono">
+                        </div>
+                        <div class="field">
+                            <label>Notas</label>
+                            <input type="text" id="cliInputNotas" placeholder="Ej. Horario de entrega 7am - 11am">
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                        <button type="button" class="btn-secondary" onclick="toggleClientForm(false)">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar Cliente</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Barra de filtros rápidos, búsqueda y tabla -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Listado de Clientes (<span id="clientsTotalBadge" class="mono">0</span>)</h3>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="exportClientsXLSX()">Exportar Excel (.xlsx)</button>
+                        <button type="button" class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="exportClientsCSV()">Exportar CSV</button>
+                    </div>
+                </div>
+
+                <!-- Filtro rápido de compras en el periodo -->
+                <div class="field" style="margin-bottom: 16px;">
+                    <label>Filtro Rápido de Actividad Comercial (Excel de Ventas Cargado)</label>
+                    <div class="segmented-control" id="cliPurchaseQuickFilter" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <button type="button" class="seg-btn active" data-pfilter="ALL" onclick="setClientsPurchaseFilter('ALL', this)">
+                            Todos (<span id="countCliAll" class="mono">0</span>)
+                        </button>
+                        <button type="button" class="seg-btn" data-pfilter="WITH_PURCHASES" onclick="setClientsPurchaseFilter('WITH_PURCHASES', this)">
+                            Con compras en el periodo (<span id="countCliWith" class="mono">0</span>)
+                        </button>
+                        <button type="button" class="seg-btn" data-pfilter="NO_PURCHASES" onclick="setClientsPurchaseFilter('NO_PURCHASES', this)">
+                            Sin compras en el periodo (<span id="countCliWithout" class="mono">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-2" style="margin-bottom: 18px;">
+                    <div class="field">
+                        <label>Búsqueda Global (Cédula, Nombre, Teléfono, Dirección, Notas o Tipo)</label>
+                        <input type="text" id="cliSearchInput" placeholder="Buscar por cédula, nombre, teléfono, dirección, notas o tipo..." oninput="renderClientsView()">
+                    </div>
+                    <div class="field">
+                        <label>Filtrar por Tipo de Cliente</label>
+                        <select id="cliFilterTipo" onchange="renderClientsView()">
+                            <option value="ALL">Todos los tipos de cliente</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="sortable-th" onclick="toggleClientsSort('cedula')">Cédula / NIT <span id="sortIcon_cedula" class="sort-icon">↕</span></th>
+                                <th class="sortable-th" onclick="toggleClientsSort('nombre')">NOMBRE <span id="sortIcon_nombre" class="sort-icon">↕</span></th>
+                                <th class="sortable-th" onclick="toggleClientsSort('direccion')">DIRECCION <span id="sortIcon_direccion" class="sort-icon">↕</span></th>
+                                <th class="sortable-th" onclick="toggleClientsSort('telefono')">TELEFONO <span id="sortIcon_telefono" class="sort-icon">↕</span></th>
+                                <th class="sortable-th" onclick="toggleClientsSort('notas')">NOTAS <span id="sortIcon_notas" class="sort-icon">↕</span></th>
+                                <th class="sortable-th" onclick="toggleClientsSort('tipoCliente')">TIPO DE CLIENTE <span id="sortIcon_tipoCliente" class="sort-icon">↕</span></th>
+                                <th class="sortable-th" onclick="toggleClientsSort('diasSinCompra')">ÚLTIMA COMPRA / HACE CUÁNTO <span id="sortIcon_diasSinCompra" class="sort-icon">↕</span></th>
+                                <th class="text-right">ACCION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-cell">No hay clientes cargados. Importa un Excel o ingresa un cliente nuevo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- *******************************************************
+             VISTA 6: CONFIGURACIÓN Y PERSONALIZACIÓN
+             ******************************************************* -->
+        <section id="view-configuracion" class="view-section">
+            <header class="view-header">
+                <div>
+                    <span class="eyebrow">MÓDULO 06 · PREFERENCIAS DEL SISTEMA</span>
+                    <h2>Configuración y Estilos</h2>
+                </div>
+            </header>
+
+            <div class="split-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Apariencia e Identidad</h3>
+                    </div>
+
+                    <div class="config-group">
+                        <label>Logo Corporativo (Barra Lateral y Pestaña URL)</label>
+                        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            <input type="file" id="cfgLogoInput" accept="image/*" hidden onchange="handleLogoUpload(event)">
+                            <button type="button" class="btn-secondary" onclick="document.getElementById('cfgLogoInput').click()">
+                                Cambiar Logo (.png / .jpg / .svg)
+                            </button>
+                            <button type="button" class="btn-danger-outline" style="padding: 8px 12px; font-size: 12px;" onclick="resetCustomLogo()">
+                                Usar logo.jpg por Defecto
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label>Nombre del Tablero</label>
+                        <input type="text" id="cfgCompanyTitle" value="Control +BIOS" oninput="updateConfig('companyTitle', this.value)">
+                    </div>
+
+                    <div class="config-group">
+                        <label>Tema de Interfaz</label>
+                        <div class="segmented-control">
+                            <button type="button" id="btnThemeLight" class="seg-btn active" onclick="updateConfig('themeMode', 'light')">Corporativo Claro</button>
+                            <button type="button" id="btnThemeDark" class="seg-btn" onclick="updateConfig('themeMode', 'dark')">Ejecutivo Oscuro</button>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label>Color Corporativo Principal</label>
+                        <div class="color-swatches">
+                            <button type="button" class="swatch active" style="background:#1D4ED8" onclick="updateConfig('accentColor', '#1D4ED8', this)" title="Azul Corporativo"></button>
+                            <button type="button" class="swatch" style="background:#0F766E" onclick="updateConfig('accentColor', '#0F766E', this)" title="Verde Esmeralda"></button>
+                            <button type="button" class="swatch" style="background:#334155" onclick="updateConfig('accentColor', '#334155', this)" title="Gris Pizarra"></button>
+                            <button type="button" class="swatch" style="background:#4338CA" onclick="updateConfig('accentColor', '#4338CA', this)" title="Índigo Profundo"></button>
+                            <button type="button" class="swatch" style="background:#B45309" onclick="updateConfig('accentColor', '#B45309', this)" title="Ámbar Ejecutivo"></button>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="cfgCompactTable" onchange="updateConfig('compactTable', this.checked)">
+                            <span>Activar densidad compacta en tablas de datos</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Sincronización en Línea (Firebase Cloud)</h3>
+                    </div>
+                    <p class="muted-text">
+                        <strong>Base de datos en tiempo real:</strong> Tus ventas, base maestra de clientes, presupuestos y preferencias se sincronizan automáticamente con el proyecto Firebase <code>ventas-y-clientes</code> para consultarlos desde cualquier computador o celular.
+                    </p>
+                    <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn-primary" onclick="forceSyncToCloud()">Subir Datos Locales a la Nube</button>
+                        <button type="button" class="btn-secondary" onclick="loadFromCloudManual()">Actualizar desde la Nube</button>
+                    </div>
+                    <div class="divider"></div>
+                    <p class="muted-text">
+                        <strong>Filtro de integridad activo:</strong> Durante la importación de Excel de ventas, todo registro que no contenga información en la columna <code>SEGMENTOS +BIOS</code> es descartado automáticamente.
+                    </p>
+                    <div class="divider"></div>
+                    <button type="button" class="btn-secondary" onclick="resetAllSettings()">Restaurar Estilos por Defecto</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Firebase SDK (Compat v10 para funcionamiento directo en Netlify sin compilador) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<!-- Configuración y sincronización con Firebase -->
+<script src="firebase-config.js"></script>
+
+<!-- Lógica principal de la aplicación -->
+<script src="app.js"></script>
+</body>
+</html>
